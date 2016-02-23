@@ -23,5 +23,28 @@ To update old scheduled posts with the status `published` edit the scheduled pos
 
 ![Published posts with future dates](https://raw.githubusercontent.com/keesiemeijer/custom-post-type-date-archives/screenshots/posts-published.png)
 
+### Reschedule Published Posts with a Future Date.
+Let's say you've checked the "Publish posts with future dates" in the [Date Archives menu](https://raw.githubusercontent.com/keesiemeijer/custom-post-type-date-archives/screenshots/screenshot-1.png). By doing this posts with future dates will be set to `publish`. To reschedule these posts uncheck the "Publish posts with future dates" option or deactivate this plugin. Now follow these steps.
+
+1 — Select the published posts with future dates
+
+![Published posts with future dates](https://raw.githubusercontent.com/keesiemeijer/custom-post-type-date-archives/screenshots/posts-published.png)
+
+2 — Click `Bulk Actions`, select `Edit` and click `Apply`
+
+![Bulk actions with Edit selected](https://raw.githubusercontent.com/keesiemeijer/custom-post-type-date-archives/screenshots/bulk-actions.png)
+
+3 — Set the status to `published` and click `Update`. (Yes, you read that right, set it to `published`)
+
+![Status with published selected](https://raw.githubusercontent.com/keesiemeijer/custom-post-type-date-archives/screenshots/status-published.png)
+
+4 — The published posts should now be rescheduled.
+
+![Selected scheduled posts](https://raw.githubusercontent.com/keesiemeijer/custom-post-type-date-archives/screenshots/scheduled-selected.png) 
+
+
+
+ 
+
 
 
