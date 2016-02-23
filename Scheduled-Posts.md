@@ -28,7 +28,7 @@ Let's say you've checked the "Publish posts with future dates" in the [Date Arch
 
 1 — Select the published posts with future dates
 
-![Published posts with future dates](https://raw.githubusercontent.com/keesiemeijer/custom-post-type-date-archives/screenshots/posts-published.png)
+![Published posts with future dates selected](https://raw.githubusercontent.com/keesiemeijer/custom-post-type-date-archives/screenshots/posts-published-selected.png)
 
 2 — Click `Bulk Actions`, select `Edit` and click `Apply`
 
