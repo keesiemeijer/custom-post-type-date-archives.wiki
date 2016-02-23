@@ -42,7 +42,7 @@ Let's say you've checked the "Publish posts with future dates" in the [Date Arch
 
 ![Selected scheduled posts](https://raw.githubusercontent.com/keesiemeijer/custom-post-type-date-archives/screenshots/scheduled-selected.png)
 
-### Only Display Scheduled Posts in Date Archives
+### Only Display Scheduled Posts in the Date Archives
 If you want to display scheduled posts in the date archives only use the `cptda_publish_future_posts` or `cptda_publish_future_{$post->post_type}` filter 
 
 
