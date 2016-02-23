@@ -27,7 +27,7 @@ add_action( 'init', 'post_type_events_init' );
 **Note** The functions [register_post_type()](https://codex.wordpress.org/Function_Reference/register_post_type) and [add_post_type_support()](https://codex.wordpress.org/Function_Reference/add_post_type_support) should be called using the `init` action hook, like in the example above.
 
 ### Future Dates ###
-Besides [adding support for posts with future posts in the dashboard](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Adding-Date-Archives) you can add it in your (child) theme's functions.php file by using the [add_post_type_support()](http://codex.wordpress.org/Function_Reference/add_post_type_support) function.
+Besides [adding support for posts with future dates in the dashboard](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Adding-Date-Archives) you can add it in your (child) theme's functions.php file by using the [add_post_type_support()](http://codex.wordpress.org/Function_Reference/add_post_type_support) function.
 
 Add `publish-future-posts` to the `$supports` parameter and this plugin will display future posts in the date archives for that post type.
 
