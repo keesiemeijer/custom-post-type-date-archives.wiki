@@ -18,4 +18,4 @@ function register_post_type_events() {
 add_action( 'init', 'register_post_type_events' );
 ```
 
-For more information about registering a post type visit the codex about the [register_post_type()](https://codex.wordpress.org/Function_Reference/register_post_type) function.
+For more information about registering post types visit the codex about the [register_post_type()](https://codex.wordpress.org/Function_Reference/register_post_type) function.
