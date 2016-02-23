@@ -1,7 +1,7 @@
 Besides [adding date archives in the dashboard](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Adding-Date-Archives) you can add support for date archives in your (child) theme's functions.php file by using the [add_post_type_support()](http://codex.wordpress.org/Function_Reference/add_post_type_support) function.
 
 Add `date-archives` to the `$supports` parameter and this plugin will add the rewrite rules needed.
-When registering a custom post type the `has_archive` parameter is required for it to have date archives added. See the example below.
+Registered custom post types need to have the `has_archive` parameter set to `true` for it to have date archives added. See the example below.
 
 For example, add date archives to a `events` custom post type. Put this in your (child) theme's functions.php file. 
 
