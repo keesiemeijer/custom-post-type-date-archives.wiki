@@ -1,4 +1,4 @@
-Add date archives in the `Date Archives` sub menu of a custom post type
+Add date archives in the "`Date Archives`" sub menu of a custom post type
 
 ![Submenu Date Archives](https://raw.githubusercontent.com/keesiemeijer/custom-post-type-date-archives/screenshots/screenshot-1.png)
 
