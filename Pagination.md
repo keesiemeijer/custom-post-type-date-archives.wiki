@@ -1,0 +1,2 @@
+Pagination of custom post type date archives works the same as normal date archives. For those needing to paginate by year, month or day there is a separate plugin that does just that.
+https://github.com/keesiemeijer/custom-post-type-date-archives-pagination
