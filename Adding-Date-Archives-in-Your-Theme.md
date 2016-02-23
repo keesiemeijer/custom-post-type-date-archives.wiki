@@ -27,10 +27,27 @@ add_action( 'init', 'post_type_events_init' );
 **Note** The functions [register_post_type()](https://codex.wordpress.org/Function_Reference/register_post_type) and [add_post_type_support()](https://codex.wordpress.org/Function_Reference/add_post_type_support) should be called using the `init` action hook, like in the example above.
 
 ### Future Dates ###
-To allow future dates for a post type include `publish-future-posts` in the `$supports` parameter.
+Besides [adding support for posts with future posts in the dashboard](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Adding-Date-Archives) you can add it in your (child) theme's functions.php file by using the [add_post_type_support()](http://codex.wordpress.org/Function_Reference/add_post_type_support) function.
+
+Add `publish-future-posts` to the `$supports` parameter and this plugin will display future posts in the date archives for that post type.
+
 ```php
-// Adding date archives and publish future post support for the 'events' custom post type.
-add_post_type_support( 'events', array( 'date-archives', 'publish-future-posts' ) );
+function post_type_events_init() {
+
+	$args = array(
+		'label'       => 'Events',
+		'public'      => true, // required for date archives
+		'has_archive' => true, // required for date archives
+	);
+
+	// Registering the events custom post type.
+	register_post_type( 'events', $args );
+
+	// Adding date archives support and future posts support to the events custom post type.
+	add_post_type_support( 'events', array( 'date-archives', 'publish-future-posts' ) );
+}
+
+add_action( 'init', 'post_type_events_init' );
 ```
 
 The scheduled posts will now be displayed in the date archives for that post type. **New** published posts with a scheduled future date will automatically be published instead of scheduled. To also update old scheduled posts with the post status `publish` see the Wiki about [scheduled posts](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Scheduled-Posts)
