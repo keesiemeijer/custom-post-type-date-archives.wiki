@@ -9,3 +9,4 @@ Welcome to the Custom Post Type Date Archives documentation!
   * [Update Scheduled Posts with Post Status Published](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Scheduled-Posts#update-scheduled-posts-with-post-status-published)
   * [Reschedule Published Posts with a Future Date](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Scheduled-Posts#reschedule-published-posts-with-a-future-date)
   * [Only Display Scheduled Posts in the Date Archives](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Scheduled-Posts#only-display-scheduled-posts-in-the-date-archives)
+* [Filters](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filters)
