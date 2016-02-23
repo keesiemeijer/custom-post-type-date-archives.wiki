@@ -4,4 +4,4 @@ Add date archives in the sub menu `Date Archives` of a custom post type
 
 Here you can add the date archives and allow posts with future dates to be published. For more information see [Scheduled Posts](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Scheduled-Posts)
 
-If you don't see the `Date Archives` sub menu, the post type can't have date archives added. See [Custom Post Types](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Custom-Post-Types)
+The post type is not registered correctly if you don't see the `Date Archives` sub menu. See [Custom Post Types](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Custom-Post-Types)
