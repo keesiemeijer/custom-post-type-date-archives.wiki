@@ -1,5 +1,17 @@
 Filters can be used to change (override) the default settings or behavior of the plugin.
 
+### cpda_add_admin_pages
+Filter whether to add admin pages to custom post type menus. To not create admin pages use this in your (child) theme's functions.php file.
+```php
+add_filter( 'cpda_add_admin_pages', '__return_false' );
+```
+
+### cpda_add_admin_page_{$post_type}
+Filter whether to add an admin page to a specific custom post type menu. For example, don't create the admin page for a post type `events`
+```php
+add_filter( 'cpda_add_admin_page_events', '__return_false' );
+```
+
 ### cptda_publish_future_posts
 This filter allows you to disable the publishing of scheduled posts for all post types that have [support for publishing scheduled posts](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Adding-Date-Archives-in-Your-Theme#future-dates). The scheduled posts will still display in the date archives itself. Use it in your (child) theme's functions.php file.
 ```php
