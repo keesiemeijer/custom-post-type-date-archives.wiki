@@ -36,6 +36,13 @@ function add_draft_status( $post_status, $post_type ) {
     $post_status[] = 'draft';
 }
 ```
+### cptda_flush_rewrite_rules
+Filter whether to disable the automatic flushing of rewrite rules. Rewrite rules are automatically flushed by this plugin on the front end. They are only flushed when the date rewrite rules for custom post types don't exist yet. If disabled you'll have to update the rewrite rules manually by going to wp-admin > Settings > Permalinks if you add date-archive support for custom post types. Example to disable automatic flushing of the rewrite rules.
+
+```php
+// Disable publishing scheduled posts
+add_filter( 'cptda_flush_rewrite_rules', '__return_false' );
+```
 
 ### cptda_get_calendar
 Filter the HTML calendar output.
