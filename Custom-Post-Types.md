@@ -1,4 +1,4 @@
-Custom post types can be [registered](https://codex.wordpress.org/Function_Reference/register_post_type) in your theme or plugins. A custom post type needs to have archives and be publicly queryable for date archives to be added. This means that the parameters `public`, `has_archive` and `publicly_queryable` have to be set to `true` when registering a custom post type.
+Custom post types are [registered](https://codex.wordpress.org/Function_Reference/register_post_type) by your theme or plugins. A custom post type needs to have archives and be publicly queryable for date archives to be added. This means that the parameters `public`, `has_archive` and `publicly_queryable` have to be set to `true` when registering a custom post type.
 
 ###Example
 ```php
