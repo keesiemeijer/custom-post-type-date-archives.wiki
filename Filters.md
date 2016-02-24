@@ -36,3 +36,15 @@ function add_draft_status( $post_status, $post_type ) {
     $post_status[] = 'draft';
 }
 ```
+
+### cptda_get_calendar
+Filter the HTML calendar output.
+
+### cptda_get_day_link
+Filter the day archive permalink.
+
+### cptda_get_month_link
+Filter the month archive permalink.
+
+### cptda_get_year_link
+Filter the year archive permalink.
