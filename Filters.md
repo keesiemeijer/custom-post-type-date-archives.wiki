@@ -27,3 +27,12 @@ This filter allows you to disable the publishing of scheduled posts for a **spec
 add_filter( 'cptda_publish_future_events', '__return_false' );
 ```
 **Notice** Single post pages for scheduled posts will be going to a 404. Make sure you don't link to them in your theme's [date archive templates](https://developer.wordpress.org/themes/basics/template-hierarchy/#date) if you use the code above.
+
+### cptda_post_stati
+Filter post stati for date archives. For example, add status `draft` to display draft posts in the date archives.
+```php
+add_filter( 'cptda_publish_future_events', 'add_draft_status', 10, 2 );
+function add_draft_status( $post_status, $post_type ) {
+    $post_status[] = 'draft';
+}
+```
