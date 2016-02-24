@@ -3,19 +3,21 @@ Filters can be used to change (override) the default settings or behavior of the
 ### cpda_add_admin_pages
 Filter whether to add admin pages to custom post type menus. To not create admin pages use this in your (child) theme's functions.php file.
 ```php
+// Don't create admin pages for this plugin
 add_filter( 'cpda_add_admin_pages', '__return_false' );
 ```
 
 ### cpda_add_admin_page_{$post_type}
 Filter whether to add an admin page to a specific custom post type menu. For example, don't create the admin page for a post type `events`. Use it in your (child) theme's functions.php file.
 ```php
+// Don't create an admin page for the post type events
 add_filter( 'cpda_add_admin_page_events', '__return_false' );
 ```
 
 ### cptda_publish_future_posts
 This filter allows you to disable the publishing of scheduled posts for all post types that have [support for publishing scheduled posts](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Adding-Date-Archives-in-Your-Theme#future-dates). The scheduled posts will still display in the date archives itself. Use it in your (child) theme's functions.php file.
 ```php
-// Disable publishing scheduled posts
+// Disable publishing of scheduled posts
 add_filter( 'cptda_publish_future_posts', '__return_false' );
 ```
 **Notice** Single post pages for scheduled posts will be going to a 404. Make sure you don't link to them in your theme's [date archive templates](https://developer.wordpress.org/themes/basics/template-hierarchy/#date) if you use the code above.
@@ -23,7 +25,7 @@ add_filter( 'cptda_publish_future_posts', '__return_false' );
 ### cptda_publish_future_{$post_type}
 This filter allows you to disable the publishing of scheduled posts for a **specific** post type that has [support for publishing scheduled posts](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Adding-Date-Archives-in-Your-Theme#future-dates). The scheduled posts will still display in the date archives itself. Here is an example for the post type `events`. Use it in your (child) theme's functions.php file. 
 ```php
-// Disable publishing scheduled posts for the post type events
+// Disable publishing of scheduled posts for the post type events
 add_filter( 'cptda_publish_future_events', '__return_false' );
 ```
 **Notice** Single post pages for scheduled posts will be going to a 404. Make sure you don't link to them in your theme's [date archive templates](https://developer.wordpress.org/themes/basics/template-hierarchy/#date) if you use the code above.
@@ -33,7 +35,10 @@ Filter post stati for date archives. For example, add status `draft` to display 
 ```php
 add_filter( 'cptda_publish_future_events', 'add_draft_status', 10, 2 );
 function add_draft_status( $post_status, $post_type ) {
+    // add draft post status
     $post_status[] = 'draft';
+
+    return $post_status;
 }
 ```
 ### cptda_flush_rewrite_rules
