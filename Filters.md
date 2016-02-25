@@ -27,7 +27,7 @@ This filter allows you to disable the publishing of scheduled posts for a **spec
 add_filter( 'cptda_publish_future_events', '__return_false' );
 ```
 ### cptda_post_stati
-Filter post stati for date archives. For example, add post status `future` to display scheduled posts in the date archives, the calendar and archive widgets. Use it in your (child) theme's functions.php file.
+Filter post stati for date archives. For example, add post status `future` to display scheduled posts in the date archives (and the calendar and archive widget) for a post type events. Use it in your (child) theme's functions.php file.
 ```php
 add_filter( 'cptda_post_stati', 'add_future_status', 10 , 2 );
 function add_future_status( $status, $post_type ) {
