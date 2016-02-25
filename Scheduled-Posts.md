@@ -1,8 +1,6 @@
 ![scheduled post](https://raw.githubusercontent.com/keesiemeijer/custom-post-type-date-archives/screenshots/scheduled-post.png)
 
-Scheduled posts normally don't show up in the front of your site. If you've checked "Publish posts with future dates" in the [Date Archives menu](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Adding-Date-Archives) scheduled posts will be displayed in the date archives for a post type. Now if you publish a **new** post with a future date the post will be set to published automatically. 
-
-**Notice**: Existing scheduled posts will still be going to a 404 page for the single post page itself. Make sure you don't link to them in your theme's [date archive templates](https://developer.wordpress.org/themes/basics/template-hierarchy/#date). Or use the method below to publish them also.
+Scheduled posts normally don't show up in the front of your site. If you've checked "Publish posts with future dates" **new** published (scheduled) posts with a future date be set to published automatically. To update existing scheduled posts use the method below to publish them also.
 
 ### Update Scheduled Posts with Post Status Published.
 To update existing scheduled posts with the status `published` edit the scheduled posts with the `bulk edit` feature.
