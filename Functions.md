@@ -22,9 +22,9 @@ cptda_is_date_post_type( $post_type = '' )
 ```
 
 ```php
-// Get the post stati for a post type thas support date archives. 
+// Get the post stati for a post type thas support date archives.
+// Used in the query (and calendar and archive widgets) for a custom post type date archive
 // Returns array. Array with post stati. Default array( 'publish' ).
-// If the post type supports 'publish-future-posts' an array with 'publish' and 'future' is returned.
 // The post stati can be filtered with the 'cptda_post_stati' filter.
 
 cptda_get_cpt_date_archive_stati( $post_type = '' )
