@@ -50,11 +50,5 @@ function add_future_status( $status, $post_type ) {
 		$status[] = 'future';
 	}
 	return $status;
-}```
-
-
-
- 
-
-
-
+}
+```
