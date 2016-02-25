@@ -1,6 +1,6 @@
 ![scheduled post](https://raw.githubusercontent.com/keesiemeijer/custom-post-type-date-archives/screenshots/scheduled-post.png)
 
-Scheduled posts normally don't show up in the front of your site. If you've checked "Publish posts with future dates" **new** published (scheduled) posts with a future date be set to published automatically. To update existing scheduled posts use the method below to publish them also.
+Scheduled posts normally don't show up in the front of your site. If you've checked "Publish posts with future dates" **new** published (scheduled) posts with a future date will be set to published automatically. To update existing scheduled posts use the method below to publish them also.
 
 ### Update Scheduled Posts with Post Status Published.
 To update existing scheduled posts with the status `published` edit the scheduled posts with the `bulk edit` feature.
