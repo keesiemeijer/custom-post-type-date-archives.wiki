@@ -1,6 +1,6 @@
 ![scheduled post](https://raw.githubusercontent.com/keesiemeijer/custom-post-type-date-archives/screenshots/scheduled-post.png)
 
-Scheduled posts normally don't show up in the front of your site. **New** published posts with a scheduled future date will automatically be published instead of scheduled if you've checked "Publish posts with future dates". To update existing scheduled posts use the method below to publish them also.
+Scheduled posts normally don't show up in the front of your site. If you've checked "Publish posts with future dates" **Newly** published posts with a scheduled future date will automatically be published instead of scheduled. To update existing scheduled posts use the method below to publish them also.
 
 ### Update Scheduled Posts with Post Status Published.
 To update existing scheduled posts with the status `published` edit the scheduled posts with the `bulk edit` feature.
@@ -40,11 +40,17 @@ Let's say you've checked the "Publish posts with future dates" in the [Date Arch
 
 ![Selected scheduled posts](https://raw.githubusercontent.com/keesiemeijer/custom-post-type-date-archives/screenshots/scheduled-selected.png)
 
-### Only Display Scheduled Posts in the Date Archives
-If you want to display scheduled posts in the date archives only use one of these filters
+### Display Scheduled Posts in the Date Archives
+Example to display scheduled posts in date archives for the post type 'events'. Use this in your (child) theme's functions.php file
 
-* [`cptda_publish_future_posts`](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filters#cptda_publish_future_posts)
-* [`cptda_publish_future_{$post_type}`](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filters#cptda_publish_future_post_type) 
+```php
+add_filter( 'cptda_post_stati', 'add_future_status', 10 , 2 );
+function add_future_status( $status, $post_type ) {
+	if ( 'events' === $post_type ) {
+		$status[] = 'future';
+	}
+	return $status;
+}```
 
 
 
