@@ -40,7 +40,7 @@ Let's say you've checked the "Publish posts with future dates" in the [Date Arch
 
 ![Selected scheduled posts](https://raw.githubusercontent.com/keesiemeijer/custom-post-type-date-archives/screenshots/scheduled-selected.png)
 
-### Display Scheduled Posts in the Date Archives
+### Display Scheduled Posts in the Date Archives Only
 Example to display scheduled posts in date archives for the post type 'events'. Use this in your (child) theme's functions.php file
 
 ```php
