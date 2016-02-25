@@ -50,6 +50,6 @@ function post_type_events_init() {
 add_action( 'init', 'post_type_events_init' );
 ```
 
-The scheduled posts will now be displayed in the date archives for that post type. **New** published posts with a scheduled future date will automatically be published instead of scheduled. To also update old scheduled posts with the post status `publish` see the Wiki about [scheduled posts](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Scheduled-Posts)
+**New** published posts with a scheduled future date will automatically be published instead of scheduled. To also update existing scheduled posts with the post status `publish` see the Wiki about [scheduled posts](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Scheduled-Posts)
 
 **Note** The functions [register_post_type()](https://codex.wordpress.org/Function_Reference/register_post_type) and [add_post_type_support()](https://codex.wordpress.org/Function_Reference/add_post_type_support) should be called using the `init` action hook, like in the example above.
