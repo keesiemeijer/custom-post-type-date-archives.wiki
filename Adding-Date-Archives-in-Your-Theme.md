@@ -29,7 +29,7 @@ add_action( 'init', 'post_type_events_init' );
 ### Publish scheduled posts ###
 Besides [adding support to publish scheduled posts](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Adding-Date-Archives) in the dashboard you can add it in your (child) theme's functions.php file by using the [add_post_type_support()](http://codex.wordpress.org/Function_Reference/add_post_type_support) function.
 
-Add `publish-future-posts` to the `$supports` parameter and this plugin will display future posts in the date archives for that post type.
+Add `publish-future-posts` to the `$supports` parameter and this plugin will publish new scheduled posts as normal posts. 
 
 ```php
 function post_type_events_init() {
