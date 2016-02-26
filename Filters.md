@@ -21,7 +21,7 @@ This filter allows you to disable the publishing of scheduled posts for all post
 add_filter( 'cptda_publish_future_posts', '__return_false' );
 ```
 ### cptda_publish_future_{$post_type}
-This filter allows you to disable the publishing of scheduled posts for a **specific** post type that has [support for publishing scheduled posts](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Adding-Date-Archives-in-Your-Theme#future-dates). Here is an example for the post type `events`. Use it in your (child) theme's functions.php file. 
+This filter allows you to disable the publishing of scheduled posts for a **specific** post type that has [support for publishing scheduled posts](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Adding-Date-Archives-in-Your-Theme#publish-scheduled-posts). Here is an example for the post type `events`. Use it in your (child) theme's functions.php file. 
 ```php
 // Disable publishing of scheduled posts for the post type events
 add_filter( 'cptda_publish_future_events', '__return_false' );
