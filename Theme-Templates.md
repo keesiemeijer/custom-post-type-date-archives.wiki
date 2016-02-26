@@ -1,0 +1,1 @@
+The date archives for custom post types use the same [date archive template files](https://developer.wordpress.org/themes/basics/template-hierarchy/#date) as normal date archives
