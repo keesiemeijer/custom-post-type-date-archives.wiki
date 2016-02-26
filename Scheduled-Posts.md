@@ -53,4 +53,4 @@ function add_future_status( $status, $post_type ) {
 }
 ```
 
-Notice Single post pages for scheduled posts will be going to a 404. Make sure you don't link to them in your theme's date archive templates if you use the code above.
+**Notice** Single post pages for scheduled posts will be going to a 404. Make sure you don't link to them in your theme's date archive templates if you use the code above.
