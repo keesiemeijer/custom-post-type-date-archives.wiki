@@ -22,7 +22,7 @@ To update existing scheduled posts with the status `published` edit the schedule
 ![Published posts with future dates](https://raw.githubusercontent.com/keesiemeijer/custom-post-type-date-archives/screenshots/posts-published.png)
 
 ### Reschedule Published Posts with a Future Date.
-Let's say you've checked the "Publish posts with future dates" in the [Date Archives menu](https://raw.githubusercontent.com/keesiemeijer/custom-post-type-date-archives/screenshots/screenshot-1.png). By doing this posts with future dates will be set to `publish`. To reschedule these posts uncheck the "Publish posts with future dates" option or deactivate this plugin. Now follow these steps.
+Let's say you've checked the "Publish posts with future dates" in the [Date Archives menu](https://raw.githubusercontent.com/keesiemeijer/custom-post-type-date-archives/screenshots/screenshot-1.png). By doing this posts with future dates will be set to `publish`. To reschedule these posts back with a post status `future` uncheck the "Publish posts with future dates" option or deactivate this plugin. Now follow these steps.
 
 1 — Select the published posts with future dates
 
@@ -41,7 +41,7 @@ Let's say you've checked the "Publish posts with future dates" in the [Date Arch
 ![Selected scheduled posts](https://raw.githubusercontent.com/keesiemeijer/custom-post-type-date-archives/screenshots/scheduled-selected.png)
 
 ### Display Scheduled Posts in the Date Archives Only
-Example to display scheduled posts in date archives for the post type 'events'. Use this in your (child) theme's functions.php file
+Don't publish scheduled posts, but show them in the date archives only. Here is an example to display scheduled posts in date archives for the post type 'events'. Use this in your (child) theme's functions.php file
 
 ```php
 add_filter( 'cptda_post_stati', 'add_future_status', 10 , 2 );
@@ -52,3 +52,5 @@ function add_future_status( $status, $post_type ) {
 	return $status;
 }
 ```
+
+Notice Single post pages for scheduled posts will be going to a 404. Make sure you don't link to them in your theme's date archive templates if you use the code above.
