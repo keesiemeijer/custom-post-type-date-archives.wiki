@@ -1,6 +1,6 @@
 The date archives for custom post types use the same [date archive template files](https://developer.wordpress.org/themes/basics/template-hierarchy/#date) as normal date archives.
 
-Extra archive theme template files for use are `date-{$post_type}.php` and `date-cptda-archive.php`
+**Extra** archive theme template files for use are `date-{$post_type}.php` and `date-cptda-archive.php`
 
 The custom post type date archives are loaded in this order
 
