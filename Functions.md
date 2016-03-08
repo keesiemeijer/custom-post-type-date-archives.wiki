@@ -1,4 +1,4 @@
-Functions for use in your theme's [template files](https://developer.wordpress.org/themes/basics/template-hierarchy/#date)
+Functions for use in your theme's [template files](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Theme-Template-Files)
 
 ```php
 // Is the current page a custom post type date archive?
