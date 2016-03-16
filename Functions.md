@@ -1,5 +1,7 @@
 Functions for use in your theme's [template files](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Theme-Template-Files)
 
+It's recommended you create a `date-{post-type}.php` or `date-cptda-archive.php` [ theme template file](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Theme-Template-Files) to use these functions in, as those templates are only loaded if this plugin is activated. 
+
 ```php
 // Is the current page a custom post type date archive?
 // Returns boolean. True if called on a on a custom post type date archive.
