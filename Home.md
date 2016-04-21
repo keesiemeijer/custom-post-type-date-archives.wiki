@@ -12,3 +12,4 @@ Welcome to the Custom Post Type Date Archives documentation!
 * [Theme Template Files](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Theme-Template-Files)
 * [Custom Post Types](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Custom-Post-Types)
 * [Filters](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filters)
+* [Feeds](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Feeds)
