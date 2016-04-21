@@ -1,4 +1,4 @@
-Feeds are created for all custom post type that have date archives. 
+Feeds are created for all custom post types that have date archives. 
 
 To disable all custom post type date archive feeds put this in your (child) theme's functions.php
 ```php
