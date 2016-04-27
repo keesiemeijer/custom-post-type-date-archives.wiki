@@ -1,0 +1,2 @@
+The date archive permalinks from custom post types depend on how the post type was registered. To see where the date archive permalinks for a post type are, click the help section at the top of the "Date Archives" submenu. An example date permalink is displayed.
+![Date Archives Permalink](https://raw.githubusercontent.com/keesiemeijer/custom-post-type-date-archives/screenshots/example-url.png)
