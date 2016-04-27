@@ -1,6 +1,7 @@
 Welcome to the Custom Post Type Date Archives documentation!
 
 * [Adding Date Archives](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Adding-Date-Archives)
+* [Find Date Archive Permalinks](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Find-date-archive-permalinks)
 * [Adding Date Archives in Your Theme](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Adding-Date-Archives-in-Your-Theme)
   * [Publish Scheduled Posts](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Adding-Date-Archives-in-Your-Theme#publish-scheduled-posts)
   * [Functions](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Functions)
