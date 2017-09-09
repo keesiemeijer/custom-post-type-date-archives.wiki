@@ -6,6 +6,7 @@ It's recommended you create a `date-{post-type}.php` or `date-cptda-archive.php`
 * [cptda_is_cpt_date()](#function-cptda_is_cpt_date)
 * [cptda_get_date_archive_cpt()](#function-cptda_get_date_archive_cpt)
 * [cptda_is_date_post_type()](#function-cptda_is_date_post_type)
+* [cptda_is_valid_post_type()](#function-cptda_is_valid_post_type)
 * [cptda_get_cpt_date_archive_stati()](#function-cptda_get_cpt_date_archive_stati)
 * [cptda_get_archives()](#function-cptda_get_archives)
 * [cptda_get_calendar()](#function-cptda_get_calendar)
@@ -70,6 +71,18 @@ cptda_get_date_archive_cpt()
  */
 
 cptda_is_date_post_type( $post_type = '' )
+```
+### Function cptda_is_valid_post_type()
+
+```php
+/**
+ * Check if a post type is valid to be used as date archive post type.
+ *
+ * @since 2.3.0
+ * @param string $post_type Post type name.
+ * @return boolean True if it's a valid post type
+ */
+function cptda_is_valid_post_type( $post_type )
 ```
 ### Function cptda_get_cpt_date_archive_stati()
 
