@@ -2,6 +2,19 @@ Functions for use in your theme's [template files](https://github.com/keesiemeij
 
 It's recommended you create a `date-{post-type}.php` or `date-cptda-archive.php` [ theme template file](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Theme-Template-Files) to use these functions in, as those templates are only loaded if this plugin is activated.
 
+* [cptda_get_post_types()](#function-cptda_get_post_types)
+* [cptda_is_cpt_date()](#function-cptda_is_cpt_date)
+* [cptda_get_date_archive_cpt()](#function-cptda_get_date_archive_cpt)
+* [cptda_is_date_post_type()](#function-cptda_is_date_post_type)
+* [cptda_get_cpt_date_archive_stati()](#function-cptda_get_cpt_date_archive_stati)
+* [cptda_get_archives()](#function-cptda_get_archives)
+* [cptda_get_calendar()](#function-cptda_get_calendar)
+* [cptda_get_year_link()](#function-cptda_get_year_link)
+* [cptda_get_month_link()](#function-cptda_get_month_link)
+* [cptda_get_day_link()](#function-cptda_get_day_link)
+
+***
+
 ### Function cptda_get_post_types()
 
 ```php
