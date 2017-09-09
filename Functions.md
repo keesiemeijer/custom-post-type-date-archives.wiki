@@ -1,70 +1,160 @@
 Functions for use in your theme's [template files](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Theme-Template-Files)
 
-It's recommended you create a `date-{post-type}.php` or `date-cptda-archive.php` [ theme template file](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Theme-Template-Files) to use these functions in, as those templates are only loaded if this plugin is activated. 
+It's recommended you create a `date-{post-type}.php` or `date-cptda-archive.php` [ theme template file](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Theme-Template-Files) to use these functions in, as those templates are only loaded if this plugin is activated.
+
+### Function cptda_get_post_types()
 
 ```php
-// Is the current page a custom post type date archive?
-// Returns boolean. True if called on a on a custom post type date archive.
+/**
+ * Returns custom post types depending on format and context
+ *
+ * Use context 'date_archive' for post types that have date archives (Default).
+ * Use context 'admin' for post types that are registered to appear in the admin menu.
+ * Use context 'publish_future' for post types that publish future posts.
+ *
+ * @since 2.1.0
+ * @param string $format  Accepts 'names', 'labels' or 'objects' Default 'names'.
+ * @param string $context Accepts 'date_archive', 'admin' and 'publish_future'. Default 'date_archive'.
+ *
+ * @return array|object Array with post types depending on format and context.
+ */
+
+cptda_get_post_types( $format = 'names', $context = 'date_archive' )
+```
+### function cptda_is_cpt_date()
+
+```php
+/**
+ * Is the query for a custom post type date archive?
+ *
+ * @see WP_Query::is_date()
+ * @since 1.0
+ * @return bool
+ */
 
 cptda_is_cpt_date()
 ```
+### Function cptda_get_date_archive_cpt()
 
 ```php
-// Get the posts type for the current custom date archive.
-// Returns string. A post type name or empty string if called outside a custom post type date archive
+/**
+ * Get the current date archive custom post type.
+ *
+ * @since 1.0
+ * @return string Post type.
+ */
 
 cptda_get_date_archive_cpt()
 ```
+### Function cptda_is_date_post_type()
 
 ```php
-// Checks if a specific post type supports date archives.
-// Returns boolean. True when the post type supports date archives, false if not.
+/**
+ * Checks if a post type supports date archives.
+ *
+ * @param string $post_type Post type name.
+ * @return bool Returns true when the post type supports date archives.
+ */
 
 cptda_is_date_post_type( $post_type = '' )
 ```
+### Function cptda_get_cpt_date_archive_stati()
 
 ```php
-// Get the post stati for a post type thas support date archives.
-// Used in the query (and calendar and archive widgets) for a custom post type date archive
-// Returns array. Array with post stati. Default array( 'publish' ).
-// The post stati can be filtered with the 'cptda_post_stati' filter.
+/**
+ * Get custom post type date archive post stati for a specific post type.
+ *
+ * Used in the query for a custom post type date archive and in the widgets.
+ * The post stati can be filtered with the 'cptda_post_stati' filter.
+ *
+ * @since 1.1
+ * @param string $post_type Post type.
+ * @return array Array with post stati for the post type. Default array( 'publish' ).
+ */
 
 cptda_get_cpt_date_archive_stati( $post_type = '' )
 ```
+### Function cptda_get_archives()
 
 ```php
-// Display archive links based on post type, type and format.
-// Similar to the WordPress function wp_get_archives(). Use 'post_type' in the $args parameter to set the post type.
-// Returns string|void String when retrieving, void when displaying. See wp_get_archives()
+/**
+ * Display archive links based on post type, type and format.
+ * 
+ * Copied WordPress function wp_get_archives().
+ * Use the extra `post_type` parameter in `$args` to display archive links for a custom post type.
+ *
+ * @since 1.0
+ *
+ * @see get_archives_link()
+ * @return string|null String when retrieving, null when displaying.
+ */
 
 cptda_get_archives( $args = '' )
 ```
+### Function cptda_get_calendar()
 
 ```php
-// Display a calendar for a custom post type with days that have posts as links.
-// Similar to the WordPress function get_calendar(). Altered to include a custom post type parameter.
-// Returns string|void String when retrieving, void when displaying. See get_calendar()
+/**
+ * Display a calendar with days that have posts as links.
+ *
+ * Copied from the WordPress function get_calendar().
+ * 
+ * Use the extra `post_type` parameter to display a calendar for a custom post type.
+ * 
+ * The calendar is cached, which will be retrieved, if it exists. If there are
+ * no posts for the month, then it will not be displayed.
+ *
+ * @since 1.0.0
+ * @see get_calendar()
+ * @return string|void String when retrieving.
+ */
 
 cptda_get_calendar( $post_type = '', $initial = true, $echo = true )
 ```
+### Function cptda_get_year_link()
 
 ```php
-// Retrieve the permalink for custom post type year archives.
-// Returns string. Url of year archive.
+/**
+ * Retrieve the permalink for custom post type year archives.
+ *
+ * @since 1.0
+ *
+ * @param bool|int $year      False for current year. Integer of year.
+ * @param string   $post_type Post type.
+ * @return string
+ */
 
 cptda_get_year_link( $year, $post_type = '' )
 ```
+### Function cptda_get_month_link()
 
 ```php
-// Retrieve the permalink for custom post type month archives with year.
-// Returns string. Url of month archive.
+/**
+ * Retrieve the permalink for custom post month archives.
+ *
+ * @since 1.0
+ *
+ * @param bool|int $year      False for current year. Integer of year.
+ * @param bool|int $month     False for current month. Integer of month.
+ * @param string   $post_type Post type.
+ * @return string
+ */
 
 cptda_get_month_link( $year, $month, $post_type = '' )
 ```
-
+### Function cptda_get_day_link()
 ```php
-// Retrieve the permalink for custom post type day archives with year and month.
-// Returns string. Url of day archive.
+/**
+ * Retrieve the permalink for custom post type day archives.
+ *
+ * @since 1.0
+ *
+ * @param bool|int $year      False for current year. Integer of year.
+ * @param bool|int $month     False for current month. Integer of month.
+ * @param bool|int $day       False for current day. Integer of day.
+ * @param string   $post_type Post type.
+ * @return string
+ */
 
 cptda_get_day_link( $year, $month, $day, $post_type = '' )
 ```
