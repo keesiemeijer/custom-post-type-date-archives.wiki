@@ -76,7 +76,10 @@ cptda_is_date_post_type( $post_type = '' )
 
 ```php
 /**
- * Check if a post type is valid to be used as date archive post type.
+ * Check if a post type could be used as a date archive post type.
+ *
+ * Does not check if the post type has support for date archives.
+ * Use cptda_is_date_post_type() to check if the post type supports date archives.
  *
  * @since 2.3.0
  * @param string $post_type Post type name.
