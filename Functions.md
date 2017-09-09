@@ -3,10 +3,10 @@ Functions for use in your theme's [template files](https://github.com/keesiemeij
 It's recommended you create a `date-{post-type}.php` or `date-cptda-archive.php` [ theme template file](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Theme-Template-Files) to use these functions in, as those templates are only loaded if this plugin is activated.
 
 * [cptda_get_post_types()](#function-cptda_get_post_types)
-* [cptda_is_cpt_date()](#function-cptda_is_cpt_date)
 * [cptda_get_queried_date_archive_post_type()](#function-cptda_get_queried_date_archive_post_type)
 * [cptda_is_date_post_type()](#function-cptda_is_date_post_type)
 * [cptda_is_valid_post_type()](#function-cptda_is_valid_post_type)
+* [cptda_is_cpt_date()](#function-cptda_is_cpt_date)
 * [cptda_get_cpt_date_archive_stati()](#function-cptda_get_cpt_date_archive_stati)
 * [cptda_get_archives()](#function-cptda_get_archives)
 * [cptda_get_calendar()](#function-cptda_get_calendar)
@@ -34,19 +34,6 @@ It's recommended you create a `date-{post-type}.php` or `date-cptda-archive.php`
  */
 
 cptda_get_post_types( $format = 'names', $context = 'date_archive' )
-```
-### function cptda_is_cpt_date()
-
-```php
-/**
- * Is the query for a custom post type date archive?
- *
- * @see WP_Query::is_date()
- * @since 1.0
- * @return bool True on custom post type date archives.
- */
-
-cptda_is_cpt_date()
 ```
 ### Function cptda_get_queried_date_archive_post_type()
 
@@ -85,6 +72,19 @@ cptda_is_date_post_type( $post_type = '' )
  * @return boolean True if it's a valid post type.
  */
 function cptda_is_valid_post_type( $post_type )
+```
+### function cptda_is_cpt_date()
+
+```php
+/**
+ * Is the query for a custom post type date archive?
+ *
+ * @see WP_Query::is_date()
+ * @since 1.0
+ * @return bool True on custom post type date archives.
+ */
+
+cptda_is_cpt_date()
 ```
 ### Function cptda_get_cpt_date_archive_stati()
 
