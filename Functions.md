@@ -20,7 +20,7 @@ It's recommended you create a `date-{post-type}.php` or `date-cptda-archive.php`
 
 ```php
 /**
- * Returns custom post types depending on format and context
+ * Returns custom post types depending on format and context.
  *
  * Use context 'date_archive' for post types that have date archives (Default).
  * Use context 'admin' for post types that are registered to appear in the admin menu.
@@ -43,7 +43,7 @@ cptda_get_post_types( $format = 'names', $context = 'date_archive' )
  *
  * @see WP_Query::is_date()
  * @since 1.0
- * @return bool
+ * @return bool True on custom post type date archives.
  */
 
 cptda_is_cpt_date()
@@ -55,7 +55,7 @@ cptda_is_cpt_date()
  * Get the current date archive custom post type.
  *
  * @since 1.0
- * @return string Post type.
+ * @return string Post type name if used in a cpt date archive, else empty string.
  */
 
 cptda_get_date_archive_cpt()
@@ -64,10 +64,10 @@ cptda_get_date_archive_cpt()
 
 ```php
 /**
- * Checks if a post type supports date archives.
+ * Checks if a custom post type supports date archives.
  *
- * @param string $post_type Post type name.
- * @return bool Returns true when the post type supports date archives.
+ * @param string $post_type Custom post type name.
+ * @return bool True when the custom post type supports date archives.
  */
 
 cptda_is_date_post_type( $post_type = '' )
@@ -76,14 +76,14 @@ cptda_is_date_post_type( $post_type = '' )
 
 ```php
 /**
- * Check if a post type could be used as a date archive post type.
+ * Check if a custom post type can support date archives.
  *
  * Does not check if the post type has support for date archives.
- * Use cptda_is_date_post_type() to check if the post type supports date archives.
+ * Use cptda_is_date_post_type() to check if a post type supports date archives.
  *
  * @since 2.3.0
  * @param string $post_type Post type name.
- * @return boolean True if it's a valid post type
+ * @return boolean True if it's a valid post type.
  */
 function cptda_is_valid_post_type( $post_type )
 ```
@@ -93,7 +93,7 @@ function cptda_is_valid_post_type( $post_type )
 /**
  * Get custom post type date archive post stati for a specific post type.
  *
- * Used in the query for a custom post type date archive and in the widgets.
+ * Used in the query (and widgets) for a custom post type date archive.
  * The post stati can be filtered with the 'cptda_post_stati' filter.
  *
  * @since 1.1
