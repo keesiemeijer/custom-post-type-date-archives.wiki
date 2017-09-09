@@ -22,9 +22,9 @@ It's recommended you create a `date-{post-type}.php` or `date-cptda-archive.php`
 /**
  * Returns custom post types depending on format and context.
  *
- * Use context 'date_archive' for post types that have date archives (Default).
- * Use context 'admin' for post types that are registered to appear in the admin menu.
- * Use context 'publish_future' for post types that publish future posts.
+ * Use context 'date_archive' to get custom post types that have date archives support (Default).
+ * Use context 'admin' to get custom post types that are registered to appear in the admin menu.
+ * Use context 'publish_future' to get custom post types that publish future posts.
  *
  * @since 2.1.0
  * @param string $format  Accepts 'names', 'labels' or 'objects' Default 'names'.
