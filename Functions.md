@@ -3,10 +3,10 @@ Functions for use in your theme's [template files](https://github.com/keesiemeij
 It's recommended you create a `date-{post-type}.php` or `date-cptda-archive.php` [ theme template file](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Theme-Template-Files) to use these functions in, as those templates are only loaded if this plugin is activated.
 
 * [cptda_get_post_types()](#function-cptda_get_post_types)
-* [cptda_get_queried_date_archive_post_type()](#function-cptda_get_queried_date_archive_post_type)
 * [cptda_is_date_post_type()](#function-cptda_is_date_post_type)
 * [cptda_is_valid_post_type()](#function-cptda_is_valid_post_type)
 * [cptda_is_cpt_date()](#function-cptda_is_cpt_date)
+* [cptda_get_queried_date_archive_post_type()](#function-cptda_get_queried_date_archive_post_type)
 * [cptda_get_cpt_date_archive_stati()](#function-cptda_get_cpt_date_archive_stati)
 * [cptda_get_archives()](#function-cptda_get_archives)
 * [cptda_get_calendar()](#function-cptda_get_calendar)
@@ -34,17 +34,6 @@ It's recommended you create a `date-{post-type}.php` or `date-cptda-archive.php`
  */
 
 cptda_get_post_types( $format = 'names', $context = 'date_archive' )
-```
-### Function cptda_get_queried_date_archive_post_type()
-
-```php
-/**
- * Get the queried date archive custom post type name.
- *
- * @since 2.4.1
- * @return string Post type name if the current query is for a custom post type date archive. Else empty string.
- */
-function cptda_get_queried_date_archive_post_type()
 ```
 ### Function cptda_is_date_post_type()
 
@@ -85,6 +74,18 @@ function cptda_is_valid_post_type( $post_type )
  */
 
 cptda_is_cpt_date()
+```
+### Function cptda_get_queried_date_archive_post_type()
+
+```php
+/**
+ * Get the queried date archive custom post type name.
+ *
+ * @since 2.4.1
+ * @return string Post type name if the current query is for a custom post type date archive. Else empty string.
+ */
+
+function cptda_get_queried_date_archive_post_type()
 ```
 ### Function cptda_get_cpt_date_archive_stati()
 
