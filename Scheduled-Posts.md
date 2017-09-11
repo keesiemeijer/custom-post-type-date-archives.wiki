@@ -24,7 +24,7 @@ To update existing scheduled posts with the status `published` edit the schedule
 ![Published posts with future dates](https://user-images.githubusercontent.com/1436618/28248704-2353e7fa-6a49-11e7-8460-9e3c970c0495.png)
 
 ### Reschedule Published Posts with a Future Date.
-Let's say you've checked the "Publish posts with future dates" checkbox in the [Date Archives menu](https://user-images.githubusercontent.com/1436618/28248708-23656246-6a49-11e7-9591-fdfc63a65ae8.png). By doing this posts with future dates will be set to `publish`. To reschedule these posts back with a post status `future` uncheck the checkbox first, or deactivate this plugin. Now follow these steps.
+Let's say you've checked the "Publish posts with future dates" checkbox in the [Date Archives menu](https://user-images.githubusercontent.com/1436618/28248708-23656246-6a49-11e7-9591-fdfc63a65ae8.png). By doing this posts with future dates will be set to `publish`. To reschedule these posts back with a post status `future` uncheck the checkbox (or deactivate this plugin). Now follow these steps.
 
 1 — Select the published posts with future dates
 
