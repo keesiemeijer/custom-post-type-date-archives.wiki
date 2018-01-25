@@ -13,7 +13,7 @@ This filter lets you add custom dates in the calendar.
 apply_filters( 'cptda_get_calendar_calendar_days', null, $calendar_data );
 ```
 
-### Example
+#### Example
 Let's say you wanted to exclude posts in the calendar with a specific category term `nocalendar`.
 Put this in your (child) theme's functions.php file.
 
@@ -79,4 +79,91 @@ This filter lets you add custom previous and next month links in the calendar
 
 ```php
 apply_filters( 'cptda_get_calendar_calendar_nav', $navigation, $calendar_data );
+```
+
+#### Example
+Let's say you wanted to exclude posts in the calendar with a specific category term `nocalendar`.
+Put this in your (child) theme's functions.php file.
+
+```php
+add_filter( 'cptda_get_calendar_calendar_nav', 'exclude_calendar_nav_category_posts', 10, 2 );
+
+function exclude_calendar_nav_category_posts( $nav, $data ) {
+
+	/*
+     * The parameter $nav is an array with next and previous month data.
+	 *
+	 *     // Default empty string for year and month data.
+	 *     // (let the calendar calculates next and previous)
+	 *     //
+	 *     // set 'previous' or 'next' to false to not show a link.
+	 *     $nav = array(
+	 *         'previous' => array( 'year' => '', 'month' => '' ),
+	 *         'next'     => array( 'year' => '', 'month' => '' ),
+	 *     );
+	 *
+	 * The parameter $data holds data for the current calendar navigation.
+	 */
+
+	// Current calendar date.
+	$calendar_date = array(
+		'year'  => $data['year'],
+		'month' => $data['month'],
+	);
+
+	$args = array(
+		// Get only one post to get the date from.
+		'posts_per_page' => 1,
+
+		// Get posts from post type and status.
+		'post_type'      => $data['post_type'],
+		'post_status'    => $data['post_status'],
+
+		// Get posts after current month
+		'date_query'     => array(
+			'after' => $calendar_date
+		),
+
+		// Exclude posts with `nocalendar` category term from results.
+		'tax_query' => array(
+			array(
+				'taxonomy' => 'category',
+				'field'    => 'slug',
+				'terms'    => 'nocalendar',
+				'operator' => 'NOT IN',
+			),
+		),
+	);
+
+	// Get post after current calendar date.
+	$post_after = get_posts( $args );
+
+	// Set next calendar month if found.
+	if ( ! isset( $post_after[0]->post_date ) ) {
+		$nav['next'] = false;
+	} else {
+		$nav['next'] = array(
+			'year'  => (int) date( 'Y', strtotime( $post_after[0]->post_date ) ),
+			'month' => (int) date( 'n', strtotime( $post_after[0]->post_date ) ),
+		);
+	}
+
+	unset( $args['date_query']['after'] );
+	$args['date_query']['before'] = $calendar_date;
+
+	// Get post before current calendar date.
+	$post_before = get_posts( $args );
+
+	// Set previous calendar month if found.
+	if ( ! isset( $post_before[0]->post_date ) ) {
+		$nav['previous'] = false;
+	} else {
+		$nav['previous'] = array(
+			'year'  => (int) date( 'Y', strtotime( $post_before[0]->post_date ) ),
+			'month' => (int) date( 'n', strtotime( $post_before[0]->post_date ) ),
+		);
+	}
+
+	return $nav;
+}
 ```
