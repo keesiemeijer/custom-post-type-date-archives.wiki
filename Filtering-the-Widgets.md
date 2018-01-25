@@ -1,5 +1,12 @@
 ## Calendar Widget
 
+The calendar days can be filtered with two filters
+
+* [cptda_get_calendar_calendar_days](#filter-cptda_get_calendar_calendar_days)
+* [cptda_get_calendar_calendar_nav](#filter-cptda_get_calendar_calendar_nav)
+
+### Filter: cptda_get_calendar_calendar_days
+
 The calendar widget can be filtered to use custom dates with the `cptda_get_calendar_calendar_days` filter.
 
 ```php
@@ -67,3 +74,4 @@ function exclude_calendar_category_posts( $days, $data ) {
 }
 ```
 
+### Filter: cptda_get_calendar_calendar_nav
