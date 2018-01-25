@@ -82,7 +82,8 @@ apply_filters( 'cptda_get_calendar_calendar_nav', $navigation, $calendar_data );
 ```
 
 #### Example
-Let's say you wanted to exclude posts in the calendar with a specific category term `nocalendar`.
+Let's say you wanted to exclude posts in the calendar with a specific category term `nocalendar`. This means you need to link the calendar's previous and next month links to the correct archives. You can do this by querying the first posts before and after the current calendar month that doesn't have the `nocalendar` term.
+
 Put this in your (child) theme's functions.php file.
 
 ```php
@@ -91,7 +92,7 @@ add_filter( 'cptda_get_calendar_calendar_nav', 'exclude_calendar_nav_category_po
 function exclude_calendar_nav_category_posts( $nav, $data ) {
 
 	/*
-     * The parameter $nav is an array with next and previous month data.
+	 * The parameter $nav is an array with next and previous month data.
 	 *
 	 *     // Default empty string for year and month data.
 	 *     // (let the calendar calculates next and previous)
