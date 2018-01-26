@@ -77,14 +77,14 @@ function exclude_calendar_category_posts( $days, $data ) {
 ```
 
 ### Filter: cptda_get_calendar_calendar_nav
-This filter lets you add custom previous and next month navigation links in the calendar.
+This filter lets you add custom previous and next month navigation links in the calendar. It's run just before the calendar queries for the previous and next date from the database.
 
 ```php
 apply_filters( 'cptda_get_calendar_calendar_nav', $navigation, $calendar_data );
 ```
 
 #### Example
-Let's say you wanted to exclude posts in the calendar with a specific category term `nocalendar`. This means you need to link the calendar's previous and next month links to the correct archives. You can do this by querying the first posts before and after the current calendar month that doesn't have the `nocalendar` term.
+Let's say you wanted to exclude posts in the calendar with a specific category term `nocalendar` (as in the example above). You'll have to update the previous and next navigation links as well. Do this by querying the first posts before and after the current calendar month that doesn't have the `nocalendar` term.
 
 Put this in your (child) theme's functions.php file.
 
@@ -94,16 +94,16 @@ add_filter( 'cptda_get_calendar_calendar_nav', 'exclude_calendar_nav_category_po
 function exclude_calendar_nav_category_posts( $nav, $data ) {
 
 	/*
-	 * The parameter $nav is an array with next and previous month data.
+	 * The $nav parameter holds an array with next and previous month data.
 	 *
-	 *     // Default empty string for year and month data.
-	 *     // (let the calendar calculates next and previous)
-	 *     //
-	 *     // set 'previous' or 'next' to false to not show a link.
 	 *     $nav = array(
 	 *         'previous' => array( 'year' => '', 'month' => '' ),
 	 *         'next'     => array( 'year' => '', 'month' => '' ),
 	 *     );
+	 * 
+	 *     By default the year and month numbers are not set.
+	 *     If not set the calendar retrieves the next and previous dates from the calendar.
+	 *     Set the value for the 'next' or 'previous' key to false to not display the navigation link. 
 	 *
 	 * The parameter $data holds data for the current calendar navigation.
 	 */
@@ -113,7 +113,8 @@ function exclude_calendar_nav_category_posts( $nav, $data ) {
 		'year'  => $data['year'],
 		'month' => $data['month'],
 	);
-
+	
+	// Query arguments for next post after current month
 	$args = array(
 		// Get only one post to get the date from.
 		'posts_per_page' => 1,
@@ -151,6 +152,7 @@ function exclude_calendar_nav_category_posts( $nav, $data ) {
 		);
 	}
 
+	// Update the query arguments to get the first post before the current calendar month
 	unset( $args['date_query']['after'] );
 	$args['date_query']['before'] = $calendar_date;
 
