@@ -7,7 +7,7 @@ The calendar widget can be filtered with two filters
 
 ### Filter: cptda_get_calendar_calendar_days
 
-This filter lets you add custom dates in the calendar.
+This filter lets you add custom dates in the calendar. It's run just before the calendar queries the current month post days from the database. 
 
 ```php
 apply_filters( 'cptda_get_calendar_calendar_days', null, $calendar_data );
@@ -24,12 +24,14 @@ function exclude_calendar_category_posts( $days, $data ) {
 
 	/*
 	 * The parameter $days is null by default.
-	 * Return an array of numerical archive days for use in the calendar.
-	 * Or return an empty array to not use any archive days.
-	 *
+	 * Return an array of numerical month archive days for use in the calendar.
+	 * Return an empty array to not display any (posts) days in the calendar.
+	 * Return null to let the calendar query for the current month archive days
+	 * 
 	 * The parameter $data holds data for the current calendar.
 	 */
-
+	
+	// Query arguments to get posts (dates)
 	$args = array(
 		'posts_per_page' => -1,
 
@@ -75,7 +77,7 @@ function exclude_calendar_category_posts( $days, $data ) {
 ```
 
 ### Filter: cptda_get_calendar_calendar_nav
-This filter lets you add custom previous and next month links in the calendar
+This filter lets you add custom previous and next month navigation links in the calendar.
 
 ```php
 apply_filters( 'cptda_get_calendar_calendar_nav', $navigation, $calendar_data );
