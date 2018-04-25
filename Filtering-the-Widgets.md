@@ -1,4 +1,4 @@
-You can filter the dates and posts used in the widgets. The widgets are copies of the WordPress core widgets. The WP core widgets use direct sql queries for the dates and posts. This is making it difficult to filter them.
+You can filter the dates and posts used in the widgets. The widgets are copies of the WordPress core widgets. The WP core widgets use direct sql queries to retrieve the dates and posts from the database. This is making it difficult to filter them.
 
 * [Calendar Widget](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filtering-the-Widgets#calendar-widget)
 * [Archive Widget](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filtering-the-Widgets#archive-widget)
