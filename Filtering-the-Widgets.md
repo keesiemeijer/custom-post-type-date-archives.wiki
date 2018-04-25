@@ -244,4 +244,5 @@ function exclude_recent_posts_category_posts( $args ) {
 	$args['tax_query'] = $tax_query;
 
 	return $args;
-}```
+}
+```
