@@ -180,7 +180,7 @@ function exclude_calendar_nav_category_posts( $nav, $data ) {
 
 ## Archive Widget
 You can filter the dates used in the archive widget with the `cptda_getarchives_where` and `cptda_getarchives_join` filters.
-They are similar filters as the WordPress [getarchives_where](https://developer.wordpress.org/reference/hooks/getarchives_where/) and [getarchives_join](https://developer.wordpress.org/reference/hooks/getarchives_join/) filters.
+They are similar to the WordPress [getarchives_where](https://developer.wordpress.org/reference/hooks/getarchives_where/) and [getarchives_join](https://developer.wordpress.org/reference/hooks/getarchives_join/) filters.
 
 In the next example we exclude posts in the archives with a specific category term `nocalendar` (as in the examples above). Put this in your (child) theme's functions.php file.
 
