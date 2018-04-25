@@ -2,6 +2,7 @@ You can filter the dates used in the widgets. The widgets are copies of the Word
 
 * [Calendar Widget](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filtering-the-Widgets#calendar-widget)
 * [Archive Widget](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filtering-the-Widgets#archive-widget)
+* [Recent Posts widget](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filtering-the-Widgets#recent-posts-widget)
 
 ## Calendar Widget
 
@@ -216,3 +217,31 @@ function exclude_archive_category_posts( $sql, $args ) {
 	return $sql;
 }
 ```
+
+## Recent Posts Widget
+You can filter the posts used in the recent posts widget with the [widget_posts_args](https://developer.wordpress.org/reference/hooks/widget_posts_args/) filter.
+
+In the next example we exclude posts with a specific category term `noarchive` in the recent posts widget (as in the examples above). Put this in your (child) theme's functions.php file.
+
+```php
+add_filter( 'widget_posts_args', 'exclude_recent_posts_category_posts' );
+
+function exclude_recent_posts_category_posts( $args ) {
+	// Not a custom post type date archive widget
+	if ( ! isset( $args['cptda_recent_posts'] ) ) {
+		return $args;
+	}
+
+	$tax_query = array(
+		array(
+			'taxonomy' => 'category',
+			'field'    => 'slug',
+			'terms'    => 'nocalendar',
+			'operator' => 'NOT IN',
+		),
+	);
+
+	$args['tax_query'] = $tax_query;
+
+	return $args;
+}```
