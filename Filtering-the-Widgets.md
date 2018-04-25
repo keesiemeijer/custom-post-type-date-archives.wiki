@@ -1,3 +1,6 @@
+* [Calendar Widget](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filtering-the-Widgets#calendar-widget)
+* [Archive Widget](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filtering-the-Widgets#archive-widget)
+
 ## Calendar Widget
 
 The calendar widget can be filtered with two filters
@@ -170,5 +173,44 @@ function exclude_calendar_nav_category_posts( $nav, $data ) {
 	}
 
 	return $nav;
+}
+```
+
+## Archive Widget
+You can filter the dates used in the archive wiget with the `cptda_getarchives_where` and `cptda_getarchives_join` filters.
+They are similar filters as the [getarchives_where](https://developer.wordpress.org/reference/hooks/getarchives_where/) and [cptda_getarchives_join](https://developer.wordpress.org/reference/hooks/getarchives_join/) filters.
+
+In the next example we exclude posts in the archives with a specific category term `nocalendar` (as in the example above). Put this in your (child) theme's functions.php file.
+
+```php
+add_filter( 'cptda_getarchives_join', 'exclude_archive_category_posts', 10, 2 );
+add_filter( 'cptda_getarchives_where', 'exclude_archive_category_posts', 10, 2 );
+
+function exclude_archive_category_posts( $sql, $args ) {
+	global $wpdb;
+
+	$tax_query = array(
+		array(
+			'taxonomy' => 'category',
+			'field'    => 'slug',
+			'terms'    => 'nocalendar',
+			'operator' => 'NOT IN',
+		),
+	);
+
+	$tax_sql  = get_tax_sql( $tax_query, $wpdb->posts, 'ID' );
+	$is_join  = isset( $tax_sql['join'] ) && $tax_sql['join'];
+	$is_where = isset( $tax_sql['where'] ) && $tax_sql['where'];
+	$action   = current_action();
+
+	if ( $is_join && ( 'cptda_getarchives_join' === $action ) ) {
+		$sql .= $tax_sql['join'];
+	}
+
+	if ( $is_where && ( 'cptda_getarchives_where' === $action ) ) {
+		$sql .= $tax_sql['where'];
+	}
+
+	return $sql;
 }
 ```
