@@ -19,7 +19,7 @@ apply_filters( 'cptda_get_calendar_calendar_days', null, $calendar_data );
 ```
 
 #### Example
-Let's say you wanted to exclude posts in the calendar with a specific category term `nocalendar`.
+Let's say you wanted to exclude posts in the calendar with a specific category term `noarchive`.
 Put this in your (child) theme's functions.php file.
 
 ```php
@@ -48,12 +48,12 @@ function exclude_calendar_category_posts( $days, $data ) {
 		'year'           => (int) $data['year'],
 		'month'          => (int) $data['month'],
 
-		// Exclude posts with `nocalendar` category term from results.
+		// Exclude posts with `noarchive` category term from results.
 		'tax_query' => array(
 			array(
 				'taxonomy' => 'category',
 				'field'    => 'slug',
-				'terms'    => 'nocalendar',
+				'terms'    => 'noarchive',
 				'operator' => 'NOT IN',
 			),
 		),
@@ -89,7 +89,7 @@ apply_filters( 'cptda_get_calendar_calendar_nav', $navigation, $calendar_data );
 ```
 
 #### Example
-Let's say you wanted to exclude posts in the calendar with a specific category term `nocalendar` (as in the example above). You'll have to update the previous and next navigation links as well. Do this by querying the first posts before and after the current calendar month that doesn't have the `nocalendar` term.
+Let's say you wanted to exclude posts in the calendar with a specific category term `noarchive` (as in the example above). You'll have to update the previous and next navigation links as well. Do this by querying the first posts before and after the current calendar month that doesn't have the `noarchive` term.
 
 Put this in your (child) theme's functions.php file.
 
@@ -133,12 +133,12 @@ function exclude_calendar_nav_category_posts( $nav, $data ) {
 			'after' => $calendar_date
 		),
 
-		// Exclude posts with `nocalendar` category term from results.
+		// Exclude posts with `noarchive` category term from results.
 		'tax_query' => array(
 			array(
 				'taxonomy' => 'category',
 				'field'    => 'slug',
-				'terms'    => 'nocalendar',
+				'terms'    => 'noarchive',
 				'operator' => 'NOT IN',
 			),
 		),
@@ -182,7 +182,7 @@ function exclude_calendar_nav_category_posts( $nav, $data ) {
 You can filter the dates used in the archive widget with the `cptda_getarchives_where` and `cptda_getarchives_join` filters.
 They are similar to the WordPress [getarchives_where](https://developer.wordpress.org/reference/hooks/getarchives_where/) and [getarchives_join](https://developer.wordpress.org/reference/hooks/getarchives_join/) filters.
 
-In the next example we exclude posts in the archives with a specific category term `nocalendar` (as in the examples above). Put this in your (child) theme's functions.php file.
+In the next example we exclude posts in the archives with a specific category term `noarchive` (as in the examples above). Put this in your (child) theme's functions.php file.
 
 ```php
 add_filter( 'cptda_getarchives_join', 'exclude_archive_category_posts', 10, 2 );
@@ -195,7 +195,7 @@ function exclude_archive_category_posts( $sql, $args ) {
 		array(
 			'taxonomy' => 'category',
 			'field'    => 'slug',
-			'terms'    => 'nocalendar',
+			'terms'    => 'noarchive',
 			'operator' => 'NOT IN',
 		),
 	);
