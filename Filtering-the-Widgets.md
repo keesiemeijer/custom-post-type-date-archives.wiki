@@ -51,8 +51,7 @@ apply_filters( 'cptda_get_calendar_calendar_days', null, $calendar_data );
 ```
 
 #### Example
-Let's say you wanted to exclude posts in the calendar with a specific category term `noarchive`.
-Put this in your (child) theme's functions.php file.
+In the next example we exclude posts (days) in the calendar with a specific category term `noarchive`. Put this in your (child) theme's functions.php
 
 ```php
 add_filter( 'cptda_get_calendar_calendar_days', 'exclude_calendar_category_posts', 10, 2 );
@@ -121,7 +120,7 @@ apply_filters( 'cptda_get_calendar_calendar_nav', $navigation, $calendar_data );
 ```
 
 #### Example
-Let's say you wanted to exclude posts in the calendar with a specific category term `noarchive` (as in the example above). You'll have to update the previous and next month navigation links as well. Do this by querying the first posts before and after the current calendar month that doesn't have the `noarchive` term.
+Let's say you have excluded posts in the calendar with a specific category term `noarchive` (as in the example above). You'll have to update the previous and next month navigation links as well. Do this by querying the first posts before and after the current calendar month that doesn't have the `noarchive` term.
 
 Put this in your (child) theme's functions.php file.
 
