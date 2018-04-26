@@ -7,9 +7,9 @@ If you want to change the query for custom post type date archives you'll have t
 * [Recent Posts widget](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filtering-the-Widgets#recent-posts-widget)
 
 ## Archive Query
-You can change the custom post type archive query with the  [pre_get_posts](https://developer.wordpress.org/reference/hooks/pre_get_posts/) action.
+You can change the custom post type date archive query with the  [pre_get_posts](https://developer.wordpress.org/reference/hooks/pre_get_posts/) action.
 
-In the next example we exclude posts in the custom post type archives with a specific category term `noarchive`. Put this in your (child) theme's functions.php
+In the next example we exclude posts in the custom post type date archives with a specific category term `noarchive`. Put this in your (child) theme's functions.php
 ```php
 add_action( 'pre_get_posts', 'exclude_cpt_date_archive_category' );
 
@@ -19,7 +19,7 @@ function exclude_cpt_date_archive_category( $query ) {
 		return;
 	}
 
-	// not an admin page and is the main query for a cpt archive
+	// not an admin page and is the main query for a cpt date archive
 	if ( ! is_admin() && $query->is_main_query() && cptda_is_cpt_date() ) {
 		$tax_query = array(
 			array(
