@@ -181,6 +181,7 @@ function exclude_calendar_nav_category_posts( $nav, $data ) {
 
 	// Set next calendar month if found.
 	if ( ! isset( $post_after[0]->post_date ) ) {
+		// Next month post date is not found.
 		$nav['next'] = false;
 	} else {
 		$nav['next'] = array(
@@ -198,6 +199,7 @@ function exclude_calendar_nav_category_posts( $nav, $data ) {
 
 	// Set previous calendar month if found.
 	if ( ! isset( $post_before[0]->post_date ) ) {
+		// Previous month post date is not found.
 		$nav['previous'] = false;
 	} else {
 		$nav['previous'] = array(
