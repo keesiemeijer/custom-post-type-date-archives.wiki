@@ -1,4 +1,4 @@
-If you want to change the query for custom post type date archives you'll have to change the query for the widgets as well. To change the query for archives you can use the [pre_get_posts](https://developer.wordpress.org/reference/hooks/pre_get_posts/) filter.
+If you want to change the query for custom post type date archives you'll have to change the query for the widgets as well. To change the query for archives you can use the [pre_get_posts](https://developer.wordpress.org/reference/hooks/pre_get_posts/) action.
 
 ### Filters and actions
 * [Archive Query](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filtering-the-Widgets#archive-query)
@@ -7,7 +7,7 @@ If you want to change the query for custom post type date archives you'll have t
 * [Recent Posts widget](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filtering-the-Widgets#recent-posts-widget)
 
 ## Archive Query
-You can change the custom post type archive query with the  [pre_get_posts](https://developer.wordpress.org/reference/hooks/pre_get_posts/) filter.
+You can change the custom post type archive query with the  [pre_get_posts](https://developer.wordpress.org/reference/hooks/pre_get_posts/) action.
 
 In the next example we exclude posts in the custom post type archives with a specific category term `noarchive`. Put this in your (child) theme's functions.php
 ```php
