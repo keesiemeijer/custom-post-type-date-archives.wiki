@@ -1,8 +1,39 @@
-You can filter the dates and posts used in the widgets. The widgets are copies of the WordPress core widgets. The WP core widgets use direct sql queries to retrieve the dates and posts from the database. This is making it difficult to filter them.
+If you want to change the query for custom post type date archives you'll have to change the query for the widgets as well. To change the query for archives you can use the [pre_get_posts](https://developer.wordpress.org/reference/hooks/pre_get_posts/) filter.
 
+### Filters and actions
+* [Archive Query](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filtering-the-Widgets#archive-query)
 * [Calendar Widget](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filtering-the-Widgets#calendar-widget)
 * [Archive Widget](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filtering-the-Widgets#archive-widget)
 * [Recent Posts widget](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filtering-the-Widgets#recent-posts-widget)
+
+## Archive Query
+You can change the custom post type archive query with the  [pre_get_posts](https://developer.wordpress.org/reference/hooks/pre_get_posts/) filter.
+
+In the next example we exclude posts in the custom post type archives with a specific category term `noarchive`. Put this in your (child) theme's functions.php
+```php
+add_action( 'pre_get_posts', 'exclude_cpt_date_archive_category' );
+
+function exclude_cpt_date_archive_category( $query ) {
+	// Check if the plugin is activated
+	if ( ! function_exists( 'cptda_is_cpt_date' ) ) {
+		return;
+	}
+
+	// not an admin page and is the main query for a cpt archive
+	if ( ! is_admin() && $query->is_main_query() && cptda_is_cpt_date() ) {
+		$tax_query = array(
+			array(
+				'taxonomy' => 'category',
+				'field'    => 'slug',
+				'terms'    => 'nocalendar',
+				'operator' => 'NOT IN',
+			),
+		);
+
+		$query->set( 'tax_query', $tax_query );
+	}
+}
+```
 
 ## Calendar Widget
 
@@ -90,7 +121,7 @@ apply_filters( 'cptda_get_calendar_calendar_nav', $navigation, $calendar_data );
 ```
 
 #### Example
-Let's say you wanted to exclude posts in the calendar with a specific category term `noarchive` (as in the example above). You'll have to update the previous and next navigation links as well. Do this by querying the first posts before and after the current calendar month that doesn't have the `noarchive` term.
+Let's say you wanted to exclude posts in the calendar with a specific category term `noarchive` (as in the example above). You'll have to update the previous and next month navigation links as well. Do this by querying the first posts before and after the current calendar month that doesn't have the `noarchive` term.
 
 Put this in your (child) theme's functions.php file.
 
@@ -185,7 +216,7 @@ They are similar to the WordPress [getarchives_where](https://developer.wordpres
 
 These filters are changing the sql for the database. WordPress provides the functions [get_meta_sql](https://developer.wordpress.org/reference/functions/get_meta_sql/) or [get_tax_sql](https://developer.wordpress.org/reference/functions/get_tax_sql/) to get the sql needed for a meta or taxonomy query.
 
-In the next example we exclude posts in the archives with a specific category term `noarchive` (as in the examples above). For this we use the WP function `get_tax_sql()` Put this in your (child) theme's functions.php file.
+In the next example we exclude posts in the archives widget with a specific category term `noarchive` (as in the examples above). For this we use the WP function `get_tax_sql()` Put this in your (child) theme's functions.php file.
 
 ```php
 add_filter( 'cptda_getarchives_join', 'exclude_archive_category_posts', 10, 2 );
