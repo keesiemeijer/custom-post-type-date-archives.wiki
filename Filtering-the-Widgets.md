@@ -69,6 +69,7 @@ function exclude_calendar_category_posts( $days, $data ) {
 	
 	// Query arguments to get posts (dates) for the current month
 	$args = array(
+		// Get all the posts for the current month
 		'posts_per_page' => -1,
 
 		// Get posts from post type and status.
