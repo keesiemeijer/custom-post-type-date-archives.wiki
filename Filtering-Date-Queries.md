@@ -39,8 +39,6 @@ function exclude_cpt_date_archive_category( $query ) {
 
 The calendar can be filtered with the `cptda_calendar_data` filter.
 
-### Filter: cptda_get_calendar_calendar_days
-
 With this filter you can add custom days in the calendar. The next month and previous month dates can also be set with this filter. It's run just before the calendar queries for the current calendar days from the database. 
 
 ```php
