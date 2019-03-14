@@ -163,7 +163,7 @@ function exclude_calendar_category_posts( $date, $post_type ) {
 ```
 
 ## Archives Query
-You can filter the dates used in the archive widget with the `cptda_getarchives_where` and `cptda_getarchives_join` filters.
+You can filter the archives query with the `cptda_getarchives_where` and `cptda_getarchives_join` filters.
 They are similar to the WordPress [getarchives_where](https://developer.wordpress.org/reference/hooks/getarchives_where/) and [getarchives_join](https://developer.wordpress.org/reference/hooks/getarchives_join/) filters.
 
 These filters are changing the sql for the database. WordPress provides the functions [get_meta_sql](https://developer.wordpress.org/reference/functions/get_meta_sql/) or [get_tax_sql](https://developer.wordpress.org/reference/functions/get_tax_sql/) to get the sql needed for a meta or taxonomy query.
