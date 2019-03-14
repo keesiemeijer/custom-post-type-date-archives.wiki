@@ -1,12 +1,12 @@
-If you want to change the query for custom post type date archives you'll have to change the query for the calendar, archives and recent posts as well. To change the query for archives you can use the [pre_get_posts](https://developer.wordpress.org/reference/hooks/pre_get_posts/) action.
+If you want to change the query for custom post type date archives you'll have to change the query for the calendar, archives and recent posts as well.
 
 ### Filters and actions
-* [Custom Date Archive Query](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filtering-Date-Queries#custom-date-archive-query)
+* [Custom Post Type Date Archive Query](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filtering-Date-Queries#custom-post-type-date-archive-query)
 * [Calendar Query](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filtering-Date-Queries#calendar-query)
 * [Archives Query](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filtering-Date-Queries#archives-query)
 * [Recent Posts Query](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filtering-Date-Queries#recent-posts-query)
 
-## Custom Date Archive Query
+## Custom Post Type Date Archive Query
 You can change the custom post type date archive query with the  [pre_get_posts](https://developer.wordpress.org/reference/hooks/pre_get_posts/) action.
 
 In the next example we exclude posts in the custom post type date archives with a specific category term `noarchive`. Put this in your (child) theme's functions.php
