@@ -13,5 +13,7 @@ Welcome to the Custom Post Type Date Archives documentation!
 * [Theme Template Files](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Theme-Template-Files)
 * [Calendars](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Calendars)
 * [Custom Post Types](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Custom-Post-Types)
-* [Filters](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filters)
 * [Feeds](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Feeds)
+* [Filtering Date Queries](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filtering-Date-Queries)
+* [Filters](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filters)
+* [Rest API](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Rest-API)
