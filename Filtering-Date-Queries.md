@@ -1,12 +1,12 @@
-If you want to change the query for custom post type date archives you'll have to change the query for the widgets as well. To change the query for archives you can use the [pre_get_posts](https://developer.wordpress.org/reference/hooks/pre_get_posts/) action.
+If you want to change the query for custom post type date archives you'll have to change the query for the calendar, archives and recent posts as well. To change the query for archives you can use the [pre_get_posts](https://developer.wordpress.org/reference/hooks/pre_get_posts/) action.
 
 ### Filters and actions
-* [Archive Query](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filtering-the-Widgets#archive-query)
-* [Calendar Widget](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filtering-the-Widgets#calendar-widget)
-* [Archive Widget](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filtering-the-Widgets#archive-widget)
-* [Recent Posts widget](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filtering-the-Widgets#recent-posts-widget)
+* [Custom Date Archive Query](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filtering-Date-Queries#custom-date-archive-query)
+* [Calendar Query](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filtering-Date-Queries#calendar-query)
+* [Archives Query](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filtering-Date-Queries#archives-query)
+* [Recent Posts Query](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filtering-Date-Queries#recent-posts-query)
 
-## Archive Query
+## Custom Date Archive Query
 You can change the custom post type date archive query with the  [pre_get_posts](https://developer.wordpress.org/reference/hooks/pre_get_posts/) action.
 
 In the next example we exclude posts in the custom post type date archives with a specific category term `noarchive`. Put this in your (child) theme's functions.php
@@ -35,184 +35,134 @@ function exclude_cpt_date_archive_category( $query ) {
 }
 ```
 
-## Calendar Widget
+## Calendar Query
 
-The calendar widget can be filtered with two filters
-
-* [cptda_get_calendar_calendar_days](#filter-cptda_get_calendar_calendar_days)
-* [cptda_get_calendar_calendar_nav](#filter-cptda_get_calendar_calendar_nav)
+The calendar can be filtered with the `cptda_calendar_data` filter.
 
 ### Filter: cptda_get_calendar_calendar_days
 
-This filter lets you add custom dates in the calendar. It's run just before the calendar queries the current month post days from the database. 
+With this filter you can add custom days in the calendar. The next month and previous month dates can also be set with this filter. It's run just before the calendar queries for the current calendar days from the database. 
 
 ```php
-apply_filters( 'cptda_get_calendar_calendar_days', null, $calendar_data );
+apply_filters( 'cptda_calendar_data', $date, $post_type );
 ```
 
 #### Example
-In the next example we exclude posts (days) in the calendar with a specific category term `noarchive`. Put this in your (child) theme's functions.php
+In the next example we exclude posts (days) in the calendar with a specific category term `noarchive` and update the next and previous calendar dates. Put this in your (child) theme's functions.php
 
 ```php
-add_filter( 'cptda_get_calendar_calendar_days', 'exclude_calendar_category_posts', 10, 2 );
+add_filter( 'cptda_calendar_data', 'exclude_calendar_category_posts', 10, 2 );
 
-function exclude_calendar_category_posts( $days, $data ) {
+/**
+ * Test example in documentation
+ */
+function exclude_calendar_category_posts( $date, $post_type ) {
 
 	/*
-	 * The parameter $days is null by default.
-	 * Return an array of numerical month archive days for use in the calendar.
-	 * Return an empty array to not display any (posts) days in the calendar.
-	 * Return null to let the calendar query for the current month archive days
-	 * 
-	 * The parameter $data holds data for the current calendar.
+	 * The parameter $date is an array with current calendar date attributes.
+	 *
+	 * By default the $date['calendar_days'] is an empty array.
+	 * If you provide an array with days it will be used by the calendar.
 	 */
-	
-	// Query arguments to get posts (dates) for the current month
+	$date['calendar_days'] = array();
+
+	$current_date = array(
+		'year'  => (int) $date['year'],
+		'month' => (int) $date['month'],
+	);
+
+	// Get the post stati for the current post type
+	$post_status = cptda_get_cpt_date_archive_stati( $post_type );
+
+	// Query arguments to get posts (dates) for the current month with
+	// posts with the 'noarchive' term excluded.
 	$args = array(
 		// Get all the posts for the current month
 		'posts_per_page' => -1,
 
 		// Get posts from post type and status.
-		'post_type'      => $data['post_type'],
-		'post_status'    => $data['post_status'],
+		'post_type'   => $post_type,
+		'post_status' => $post_status,
 
 		// Get posts from current calendar month.
-		'year'           => (int) $data['year'],
-		'month'          => (int) $data['month'],
+		'date_query' => array( $current_date ),
 
 		// Exclude posts with `noarchive` category term from results.
 		'tax_query' => array(
 			array(
 				'taxonomy' => 'category',
 				'field'    => 'slug',
-				'terms'    => 'noarchive',
+				'terms'    => array( 'noarchive' ),
 				'operator' => 'NOT IN',
 			),
 		),
 	);
 
-
-	// Get the posts for the current calendar.
+	// Get the posts for the current calendar (with noarchive term excluded).
 	$calendar_posts = get_posts( $args );
 
 	if ( ! $calendar_posts ) {
-		// Return empty array if no posts were found for your query.
-		return array();
+		// Return false for 'calendar_days' if no posts were found.
+		// This prevents the calendar querying for posts
+		$date['calendar_days'] = false;
+	} else {
+		// Get the dates from the posts.
+		$dates = wp_list_pluck( $calendar_posts, 'post_date' );
+
+		foreach ( $dates as $day ) {
+			// Get the day number from the post date.
+			$date['calendar_days'][] = (int) date( 'j', strtotime( $day ) );
+		}
 	}
-
-	// Get the dates from the posts.
-	$dates = wp_list_pluck( $calendar_posts, 'post_date' );
-
-	$days  = array();
-	foreach ( $dates as $day ) {
-		// Get the day number from the post date.
-		$days[] = (int) date( 'j', strtotime( $day ) );
-	}
-
-	return $days;
-}
-```
-
-### Filter: cptda_get_calendar_calendar_nav
-This filter lets you add custom previous and next month navigation links in the calendar. It's run just before the calendar queries for the previous and next date from the database.
-
-```php
-apply_filters( 'cptda_get_calendar_calendar_nav', $navigation, $calendar_data );
-```
-
-#### Example
-Let's say you have excluded posts in the calendar with a specific category term `noarchive` (as in the example above). You'll have to update the previous and next month navigation links as well. Do this by querying the first posts before and after the current calendar month that doesn't have the `noarchive` term.
-
-Put this in your (child) theme's functions.php file.
-
-```php
-add_filter( 'cptda_get_calendar_calendar_nav', 'exclude_calendar_nav_category_posts', 10, 2 );
-
-function exclude_calendar_nav_category_posts( $nav, $data ) {
 
 	/*
-	 * The $nav parameter holds an array with next and previous month data.
+	 * The 'prev_year', 'prev_month', 'next_year' and 'next_month' values are
+	 * by default an empty string.
 	 *
-	 *     $nav = array(
-	 *         'previous' => array( 'year' => '', 'month' => '' ),
-	 *         'next'     => array( 'year' => '', 'month' => '' ),
-	 *     );
-	 * 
-	 *     By default the year and month numbers are not set.
-	 *     If not set the calendar retrieves the next and previous dates from the calendar.
-	 *     Set the value for the 'next' or 'previous' key to false to not display the navigation link. 
-	 *
-	 * The parameter $data holds data for the current calendar navigation.
+	 * If you provide your own values it will be used by the calendar.
 	 */
 
-	// Current calendar date.
-	$calendar_date = array(
-		'year'  => $data['year'],
-		'month' => $data['month'],
-	);
-	
-	// Query arguments for next post after current month
-	$args = array(
-		// Get only one post to get the date from.
-		'posts_per_page' => 1,
+	// Query for the next archive month.
+	$args['posts_per_page']       = 1;
+	$args['date_query']           = array();
+	$args['date_query']['before'] = $current_date;
 
-		// Get posts from post type and status.
-		'post_type'      => $data['post_type'],
-		'post_status'    => $data['post_status'],
-
-		// Get posts after current month
-		'date_query'     => array(
-			'after' => $calendar_date
-		),
-
-		// Exclude posts with `noarchive` category term from results.
-		'tax_query' => array(
-			array(
-				'taxonomy' => 'category',
-				'field'    => 'slug',
-				'terms'    => 'noarchive',
-				'operator' => 'NOT IN',
-			),
-		),
-	);
-
-	// Get post after current calendar date.
-	$post_after = get_posts( $args );
-
-	// Set next calendar month if found.
-	if ( ! isset( $post_after[0]->post_date ) ) {
-		// Next month post date is not found.
-		$nav['next'] = false;
-	} else {
-		$nav['next'] = array(
-			'year'  => (int) date( 'Y', strtotime( $post_after[0]->post_date ) ),
-			'month' => (int) date( 'n', strtotime( $post_after[0]->post_date ) ),
-		);
-	}
-
-	// Update the query arguments to get the first post before the current calendar month
-	unset( $args['date_query']['after'] );
-	$args['date_query']['before'] = $calendar_date;
-
-	// Get post before current calendar date.
+	// Get post before the current calendar date (with 'noarchive term excluded').
 	$post_before = get_posts( $args );
 
-	// Set previous calendar month if found.
-	if ( ! isset( $post_before[0]->post_date ) ) {
-		// Previous month post date is not found.
-		$nav['previous'] = false;
+	if ( isset( $post_before[0]->post_date ) ) {
+		// Get the date values from the post.
+		$date['prev_year']  = (int) date( 'Y', strtotime( $post_before[0]->post_date ) );
+		$date['prev_month'] = (int) date( 'n', strtotime( $post_before[0]->post_date ) );
 	} else {
-		$nav['previous'] = array(
-			'year'  => (int) date( 'Y', strtotime( $post_before[0]->post_date ) ),
-			'month' => (int) date( 'n', strtotime( $post_before[0]->post_date ) ),
-		);
+		// Return false for 'prev_year' or 'prev_month' if no posts are found.
+		// This prevents the calendar querying for next and previous archive dates.
+		$date['prev_year'] = false;
 	}
 
-	return $nav;
+	// Query for previous archive month.
+	$args['date_query']          = array();
+	$args['date_query']['after'] = $current_date;
+	$args['order']               = 'ASC';
+
+	// Get a post after the current calendar date (with 'noarchive term excluded').
+	$post_after = get_posts( $args );
+
+	if ( isset( $post_after[0]->post_date ) ) {
+		// Get the date values from the post.
+		$date['next_year']  = (int) date( 'Y', strtotime( $post_after[0]->post_date ) );
+		$date['next_month'] = (int) date( 'n', strtotime( $post_after[0]->post_date ) );
+	} else {
+		// Return false for 'next_year' or 'next_month' if no posts are found.
+		// This prevents the calendar querying for next and previous archive dates.
+		$date['next_year'] = false;
+	}
+
+	return $date;
 }
 ```
 
-## Archive Widget
+## Archives Query
 You can filter the dates used in the archive widget with the `cptda_getarchives_where` and `cptda_getarchives_join` filters.
 They are similar to the WordPress [getarchives_where](https://developer.wordpress.org/reference/hooks/getarchives_where/) and [getarchives_join](https://developer.wordpress.org/reference/hooks/getarchives_join/) filters.
 
@@ -253,8 +203,8 @@ function exclude_archive_category_posts( $sql, $args ) {
 }
 ```
 
-## Recent Posts Widget
-You can filter the posts used in the recent posts widget with the [widget_posts_args](https://developer.wordpress.org/reference/hooks/widget_posts_args/) filter.
+## Recent Posts Query
+You can filter the posts used for the recent posts widget with the [widget_posts_args](https://developer.wordpress.org/reference/hooks/widget_posts_args/) filter.
 
 In the next example we exclude posts with a specific category term `noarchive` in the recent posts widget (as in the examples above). Put this in your (child) theme's functions.php file.
 
