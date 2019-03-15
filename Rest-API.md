@@ -1,5 +1,3 @@
-Todo: add documentation
-
 Three WP Rest API endpoints are added by this plugin.
 
 * [Calendar](#calendar)
