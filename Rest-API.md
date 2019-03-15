@@ -10,15 +10,15 @@ Three WP Rest API endpoints are added by this plugin.
 
 This is the endpoint for the calendar
 
-`
+```
 /wp-json/custom_post_type_date_archives/v1/<post_type>/calendar
-`
+```
 
 To get a calendar for a specific month use the `year` and `month` parameters. Example:
 
-`
+```
 /wp-json/custom_post_type_date_archives/v1/<post_type>/calendar?year=2019&month=3
-`
+```
 
 **Rest Response**
 
@@ -34,15 +34,15 @@ The WordPress REST API will return a json object with the following properties.
 
 This is the endpoint for the archives
 
-`
+```
 /wp-json/custom_post_type_date_archives/v1/<post_type>/archives
-`
+```
 
 You can use the same parameters as the [wp_get_archives()](https://developer.wordpress.org/reference/functions/wp_get_archives/#parameters) function. The only difference to `wp_get_archives()` function is that the results are paged. The `page` parameter is available to get the results for the next pages. The maximum results you can get (with the `limit` parameter) is 100.
 
-`
+```
 /wp-json/custom_post_type_date_archives/v1/<post_type>/archives?type=daily&page=2
-`
+```
 
 **Rest Response**
 
@@ -55,9 +55,9 @@ The WordPress REST API will return a json object with the following properties.
 
 This is the endpoint for the recent posts.
 
-`
+```
 /wp-json/custom_post_type_date_archives/v1/<post_type>/recent-posts
-`
+```
 The parameters you can use are
 
 * `number` — Number of posts to return (default 5)(maximum 100)
@@ -71,9 +71,9 @@ The parameters you can use are
 
 The `page` parameter is available to get the results for the next pages. Exampe:
 
-`
+```
 /wp-json/custom_post_type_date_archives/v1/<post_type>/recent-posts?include=year&page=2
-`
+```
 
 **Rest Response**
 
