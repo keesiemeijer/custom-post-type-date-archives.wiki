@@ -1,3 +1,10 @@
+**This page is no longer maintained** 
+
+Please use the [code reference](https://keesiemeijer.github.io/custom-post-type-date-archives/functions) for up to date information about the functions. 
+
+***
+
+
 Functions for use in your theme's [template files](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Theme-Template-Files)
 
 It's recommended you create a `date-{post-type}.php` or `date-cptda-archive.php` [ theme template file](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Theme-Template-Files) to use these functions in, as those templates are only loaded if this plugin is activated.
