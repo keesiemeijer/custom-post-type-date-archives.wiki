@@ -1,4 +1,4 @@
-**This page is no longer maintained** 
+#### This page is no longer maintained 
 
 Please use the [code reference](https://keesiemeijer.github.io/custom-post-type-date-archives/functions) for up to date information about plugin functions. 
 
@@ -194,3 +194,7 @@ cptda_get_month_link( $year, $month, $post_type = '' )
 
 cptda_get_day_link( $year, $month, $day, $post_type = '' )
 ```
+
+***
+
+For more information about functions see the [code reference](https://keesiemeijer.github.io/custom-post-type-date-archives/functions)
