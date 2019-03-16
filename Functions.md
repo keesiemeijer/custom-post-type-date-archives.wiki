@@ -1,6 +1,6 @@
-#### This page is no longer maintained 
+**\*\* This page is no longer maintained \*\*** 
 
-Please use the [code reference](https://keesiemeijer.github.io/custom-post-type-date-archives/functions) for up to date information about plugin functions. 
+Please use the [plugin code reference](https://keesiemeijer.github.io/custom-post-type-date-archives/functions) for up to date information about plugin functions. 
 
 ***
 
