@@ -1,3 +1,9 @@
+**\*\* This page is no longer maintained \*\*** 
+
+Please use the [plugin code reference](https://keesiemeijer.github.io/custom-post-type-date-archives/hooks) for up to date information about plugin filters. 
+
+***
+
 Filters can be used to change (override) the default settings or behavior of the plugin.
 
 ### cpda_add_admin_pages
