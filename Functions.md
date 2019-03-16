@@ -4,10 +4,7 @@ Please use the [plugin code reference](https://keesiemeijer.github.io/custom-pos
 
 ***
 
-
-Functions for use in your theme's [template files](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Theme-Template-Files)
-
-It's recommended you create a `date-{post-type}.php` or `date-cptda-archive.php` [ theme template file](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Theme-Template-Files) to use these functions in, as those templates are only loaded if this plugin is activated.
+It's recommended you create a `date-{post-type}.php` or `date-cptda-archive.php` [ theme template file](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Theme-Template-Files) to use plugin functions in, as those templates are only loaded if this plugin is activated.
 
 * [cptda_get_post_types()](https://keesiemeijer.github.io/custom-post-type-date-archives/functions/cptda_get_post_types)
 * [cptda_is_date_post_type()](https://keesiemeijer.github.io/custom-post-type-date-archives/functions/cptda_is_date_post_type)
