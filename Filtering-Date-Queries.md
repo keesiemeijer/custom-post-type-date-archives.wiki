@@ -1,4 +1,4 @@
-If you want to change the query for custom post type date archives you'll have to change the query for the calendar, archives and recent posts as well.
+If you want to change the query for custom post type date archives you'll have to change the query for the calendar, archives and recent posts widgets as well.
 
 ### Filters and actions
 * [Custom Post Type Date Archive Query](https://github.com/keesiemeijer/custom-post-type-date-archives/wiki/Filtering-Date-Queries#custom-post-type-date-archive-query)
