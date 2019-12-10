@@ -1,5 +1,3 @@
-[Notice: Editor blocks are only available in the `develop` branch]
-
 ## Calendar block
 ![calendar-block](https://user-images.githubusercontent.com/1436618/69805342-bb3e7300-11e0-11ea-97a1-c6a258629ade.png)
 
